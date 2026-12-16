@@ -1,24 +1,18 @@
 import express from 'express';
-import mongodb from 'mongodb';
-import config from './data';
+import { MongoClient } from 'mongodb';
+import config from './data.js';
 
 const app = express();
 const PORT = 4000;
-const client = mongodb.MongoClient;
 
-client.connect(config.DB, { useNewUrlParser: true }, (err, db) => { 
-    if(err) {
-        console.log('database is not connected')
-    }
-    else {
-        console.log('connected!!')
-    }
-});
+MongoClient.connect(config.DB)
+  .then(() => console.log('connected!!'))
+  .catch(() => console.log('database is not connected'));
 
 app.get('/', (req, res) => {
-    res.json("I love docker!");
+  res.json('I love docker!');
 });
 
 app.listen(PORT, () => {
-    console.log('Your server is running on PORT:',PORT);
+  console.log('Your server is running on PORT:', PORT);
 });
