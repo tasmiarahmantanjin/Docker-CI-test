@@ -5,18 +5,23 @@
   "main": "index.js",
   "repository": "github:mannyhenri/node-docker",
   "scripts": {
-    "start": "nodemon ./index.js --exec babel-node -e js"
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.16.3",
-    "mongodb": "^3.1.6",
-    "nodemon": "^1.18.4"
+    "express": "^4.22.3",
+    "mongodb": "^7.10.0"
   },
   "devDependencies": {
-    "babel-cli": "^6.26.0",
-    "babel-preset-env": "^1.7.0",
-    "babel-preset-stage-0": "^6.24.1"
+    "nodemon": "^3.1.14"
+  },
+  "type": "module",
+  "overrides": {
+    "minimatch": "^11.0.8"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

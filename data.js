@@ -1,3 +1,3 @@
-module.exports = {
-  DB: 'mongodb://mongo:27017/mydb'
-}
+export default {
+  DB: process.env.MONGO_URL || 'mongodb://mongo:27017/mydb',
+};
